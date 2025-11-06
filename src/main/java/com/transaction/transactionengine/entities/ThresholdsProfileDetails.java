@@ -12,9 +12,14 @@ public class ThresholdsProfileDetails {
     @OneToOne(cascade = CascadeType.ALL)
     @JoinColumn(name = "thres_profile_id",unique = true)
     private ThresholdsProfiles thresholdsProfiles ;
-    private String group_id ;
-    private long payer_count ;
-    private long payer_amt ;
-    private long payee_count;
-    private long payee_amt ;
+    @Column(name = "group_id")
+    private String groupId ;
+    @Column(name = "payer_count")
+    private long payerCount ;
+    @Column(name = "payer_amt")
+    private long payerAmt ;
+    @Column(name = "payee_count")
+    private long payeeCount;
+    @Column(name="payee_amt")
+    private long payeeAmt ;
 }

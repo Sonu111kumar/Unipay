@@ -12,18 +12,23 @@ public class SubscriberWallet {
     private String wallet_id;
     @Column(name = "subscriber_id")
     private String subscriberId;
-    private String user_type ;
+    @Column(name = "user_type")
+    private String userType ;
     private String msisdn ;
     private String wallet_type;
-    private long prev_balance ;
+    @Column(name = "prev_balance")
+    private long prevBalance ;
     private long balance ;
     private long net_credit ;
     private long net_debit;
-    private String last_transation_type ;
-    private String last_transation_id ;
+    @Column(name = "last_transation_type")
+    private String lastTransationType ;
+    @Column(name = "last_transation_id")
+    private String lastTransationId ;
     private String status ;
     private long wallet_limit ;
-    private LocalDateTime last_transation_on ;
+    @Column(name = "last_transation_on")
+    private LocalDateTime lastTransationOn ;
     private String operator_Code ;
     private LocalDateTime first_transation_on ;
 }

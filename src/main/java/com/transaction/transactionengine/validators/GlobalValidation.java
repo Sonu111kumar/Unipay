@@ -8,6 +8,8 @@ import org.springframework.stereotype.Component;
 
 import lombok.RequiredArgsConstructor;
 
+import java.time.LocalDateTime;
+
 @RequiredArgsConstructor
 @Component
 public class GlobalValidation {
@@ -17,6 +19,8 @@ public class GlobalValidation {
     private final ChannelUsersRepository channelUsersRepository;
     private final ITNProductProfileRepository itnProductProfileRepository;
     private final SubscriberWalletRepository subscriberWalletRepository;
+    private final ThresholdsProfileDetailsRepository thresholdsProfileDetailsRepository;
+    private final TransactionHeaderRepository transactionHeaderRepository;
 
 
     public ServiceTypes isValidService(String serviceName,String status) {
@@ -62,11 +66,33 @@ public class GlobalValidation {
         return subscriberWallet;
     }
 
-    public void validateThresholds(Subscribers subscribers, ChannelUsers channelUsers){
+    public void validateThresholds(Subscribers subscribers,Double amount ){
 
           ThresholdsProfiles subscriberThresholdsProfiles = subscribers.getThresholdsProfiles();
-          ThresholdsProfiles channelUserThresholdsProfiles = channelUsers.getThresholdsProfiles();
-          ThresholdsProfileDetails subscriberThresholdsProfilesDetails =
+        long dailyPayerAmountLimit = thresholdsProfileDetailsRepository.findByThresholdsProfilesAndGroupId(subscriberThresholdsProfiles.getThresProfileId(),"1");
+        long weeklyPayerAmountLimit = thresholdsProfileDetailsRepository.findByThresholdsProfilesAndGroupId(subscriberThresholdsProfiles.getThresProfileId(),"2");
+        long monthlyPayerAmountLimit = thresholdsProfileDetailsRepository.findByThresholdsProfilesAndGroupId(subscriberThresholdsProfiles.getThresProfileId(),"3");
+
+        LocalDateTime sevenDaysAgo = LocalDateTime.now().minusDays(7);
+
+
+        long transactionDailyAmount = transactionHeaderRepository.getDailyTotal(subscribers.getSubscriberId());
+        long transactionWeeklyAmount = transactionHeaderRepository.getWeeklyTotal(subscribers.getSubscriberId(),sevenDaysAgo);
+        long transactionMonthlyAmount = transactionHeaderRepository.getMonthlyTotal(subscribers.getSubscriberId());
+
+        if(transactionDailyAmount + (long) (amount*Math.pow(10,6)) > dailyPayerAmountLimit){
+            throw new InvalidAmountException("Transaction exceeds daily limit!");
+        }
+
+        if(transactionWeeklyAmount + (long) (amount*Math.pow(10,6)) > weeklyPayerAmountLimit){
+            throw new InvalidAmountException("Transaction exceeds weekly limit!");
+        }
+
+        if(transactionMonthlyAmount + (long) (amount*Math.pow(10,6)) > monthlyPayerAmountLimit){
+            throw new InvalidAmountException("Transaction exceeds monthly limit!");
+        }
+
+
 
 
     }

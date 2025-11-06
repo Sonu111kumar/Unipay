@@ -9,20 +9,27 @@ import lombok.Data;
 @Table(name="itn_wallet")
 public class Wallet {
     @Id
-    private String wallet_id;
-    private String user_id ;
-    private String user_type ;
+    @Column(name = "wallet_id")
+    private String walletId;
+    @Column(name = "user_id")
+    private String userId ;
+    @Column(name = "user_type")
+    private String userType ;
     private String msisdn ;
     private String wallet_type;
-    private long prev_balance ;
+    @Column(name = "prev_balance")
+    private long prevBalance ;
     private long balance ;
     private long net_credit ;
     private long net_debit;
-    private String last_transation_type ;
-    private String last_transation_id ;
+    @Column(name = "last_transation_type")
+    private String lastTransationType ;
+    @Column(name = "last_transation_id")
+    private String lastTransationId ;
     private String status ;
     private long wallet_limit ;
-    private LocalDateTime last_transation_on ;
+    @Column(name = "last_transation_on")
+    private LocalDateTime lastTransationOn ;
     private String operator_Code ;
     private LocalDateTime first_transation_on ;
 }

@@ -10,15 +10,21 @@ import lombok.Data;
 @Table(name="itn_transaction_header")
 public class TransactionHeader {
     @Id
-    private String transfer_id;
-    private LocalDateTime transfer_on ;
-    private String payer_user_id ;
+    @Column(name = "transfer_id")
+    private String transferId;
+    @Column(name = "transfer_on")
+    private LocalDateTime transferOn ;
+    @Column(name = "payer_user_id")
+    private String payerUserId ;
     private String payer_account_id;
-    private String payee_user_id ;
+    @Column(name = "payee_user_id")
+    private String payeeUserId ;
     private String payee_account_id;
-    private long requested_value;
+    @Column(name = "requested_value")
+    private long requestedValue;
     private String error_code ;
-    private String transfer_status ;
+    @Column(name = "transfer_status")
+    private String transferStatus ;
     private String service_type;
     private String product_id;
     private String service_provider ;
